@@ -1,0 +1,23 @@
+[Unit]
+Description=OpenAI -> grsai image API proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/grsai-proxy
+# Bind narrowly. Use 127.0.0.1 for host-only, the docker bridge gateway IP
+# (e.g. 172.18.0.1) when fronted by a containerized gateway like NewAPI.
+Environment=HOST=127.0.0.1
+Environment=PORT=47821
+# Optional fallback API key — leave empty for pure pass-through.
+# Environment=GRSAI_API_KEY=sk-xxx
+ExecStart=/opt/grsai-proxy/.venv/bin/python /opt/grsai-proxy/grsai_proxy.py
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
