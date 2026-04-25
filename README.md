@@ -1,6 +1,6 @@
-# grsai-darkroom
+# jmrai-darkroom
 
-OpenAI-compatible image-generation proxy in front of [grsai](https://grsaiapi.com), plus a single-file web playground.
+OpenAI-compatible image-generation proxy + single-file web playground, used in production at [jmrai.net](https://jmrai.net). Speaks OpenAI dialect on the front, [grsai](https://grsaiapi.com) on the back.
 
 Drop the proxy in, point any OpenAI SDK at it, and get GPT-Image / Nano-Banana through one API surface. The playground is a self-contained HTML page that talks the same OpenAI dialect — paste, drag-drop, mask-paint, in-browser format/background conversion.
 
